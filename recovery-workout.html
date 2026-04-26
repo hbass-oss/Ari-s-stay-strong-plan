@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recovery Workout · 5-Day Rotation</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0f14;
+  --surface: #161920;
+  --surface2: #1e222d;
+  --border: rgba(255,255,255,.08);
+  --border2: rgba(255,255,255,.14);
+  --text: #f0f2f8;
+  --text2: #8b91a8;
+  --text3: #555c75;
+  --teal: #00d4a8;
+  --teal-dim: rgba(0,212,168,.12);
+  --teal-mid: rgba(0,212,168,.25);
+  --amber: #f5a623;
+  --amber-dim: rgba(245,166,35,.12);
+  --red: #ff6b6b;
+  --red-dim: rgba(255,107,107,.1);
+  --blue: #4a90e2;
+  --blue-dim: rgba(74,144,226,.12);
+  --purple: #b07eff;
+  --purple-dim: rgba(176,126,255,.12);
+  --r: 14px;
+  --r-lg: 20px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(0,212,168,.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  position: relative; z-index: 1;
+}
+
+/* ── HEADER ── */
+.site-header { margin-bottom: 1.5rem; }
+.pill {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: var(--teal-dim); border: 1px solid var(--teal-mid);
+  color: var(--teal); border-radius: 100px;
+  padding: .3rem .9rem; font-size: .78rem; font-weight: 600;
+  letter-spacing: .05em; text-transform: uppercase;
+  margin-bottom: .85rem;
+}
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+.site-header h1 {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -.02em; margin-bottom: .5rem;
+}
+.site-header h1 span { color: var(--teal); }
+.site-header p { color: var(--text2); font-size: .95rem; }
+
+/* ── SAFETY ── */
+.safety {
+  display: flex; gap: .85rem; align-items: flex-start;
+  background: var(--red-dim); border: 1px solid rgba(255,107,107,.2);
+  border-radius: var(--r); padding: .9rem 1.1rem; margin-bottom: 1.5rem;
+}
+.safety-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 800; flex-shrink: 0; margin-top: .1rem;
+}
+.safety p { font-size: .83rem; color: var(--text2); line-height: 1.55; }
+
+/* ── DAY SELECTOR ── */
+.day-selector-wrap { margin-bottom: 1.5rem; }
+.day-selector-label {
+  font-size: .75rem; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: .65rem;
+}
+.day-selector {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem;
+}
+.day-btn {
+  background: var(--surface); border: 1.5px solid var(--border2);
+  border-radius: var(--r); padding: .65rem .4rem;
+  cursor: pointer; text-align: center; transition: all .18s;
+  color: var(--text2);
+}
+.day-btn:hover { border-color: var(--teal); color: var(--teal); }
+.day-btn.active {
+  background: var(--teal-dim); border-color: var(--teal); color: var(--teal);
+}
+.day-btn.completed {
+  background: rgba(0,212,168,.06); border-color: rgba(0,212,168,.35);
+}
+.day-btn.completed .day-num { color: var(--teal); }
+.day-num { font-size: 1.15rem; font-weight: 800; display: block; line-height: 1; }
+.day-label { font-size: .67rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; margin-top: .2rem; display: block; }
+.day-focus { font-size: .62rem; color: var(--text3); margin-top: .15rem; display: block; line-height: 1.3; }
+.day-check { font-size: .75rem; display: block; margin-top: .15rem; }
+
+/* ── PROGRESS ── */
+.progress-wrap { margin-bottom: 1rem; }
+.progress-meta {
+  display: flex; justify-content: space-between;
+  font-size: .78rem; color: var(--text2);
+  font-family: 'JetBrains Mono', monospace; margin-bottom: .45rem;
+}
+.pct { color: var(--teal); font-weight: 600; }
+.bar {
+  height: 4px; background: var(--surface2);
+  border-radius: 100px; overflow: hidden;
+}
+.bar-fill {
+  height: 100%; background: var(--teal);
+  border-radius: 100px; transition: width .4s ease;
+}
+
+/* ── EXERCISE CARD ── */
+.ex-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden; margin-bottom: 1rem;
+  transition: border-color .2s;
+}
+.active-card { border-color: var(--border2); }
+.ex-top {
+  padding: 1.25rem 1.25rem .9rem;
+  border-bottom: 1px solid var(--border);
+}
+.ex-meta {
+  font-size: .72rem; color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: .4rem;
+}
+.ex-name { font-size: 1.35rem; font-weight: 700; line-height: 1.2; margin-bottom: .55rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag {
+  display: inline-flex; align-items: center;
+  font-size: .68rem; font-weight: 600; letter-spacing: .04em;
+  padding: .2rem .65rem; border-radius: 100px; border: 1px solid transparent;
+}
+.tag-safe    { background: var(--teal-dim);   color: var(--teal);   border-color: var(--teal-mid); }
+.tag-time    { background: var(--amber-dim);  color: var(--amber);  border-color: rgba(245,166,35,.25); }
+.tag-strength{ background: var(--red-dim);    color: var(--red);    border-color: rgba(255,107,107,.2); }
+.tag-core    { background: var(--purple-dim); color: var(--purple); border-color: rgba(176,126,255,.25); }
+.tag-thigh   { background: var(--blue-dim);   color: var(--blue);   border-color: rgba(74,144,226,.25); }
+.tag-default { background: var(--surface2); color: var(--text2); border-color: var(--border2); }
+
+.ex-body { padding: 1.25rem; }
+.ex-desc { color: var(--text2); font-size: .9rem; line-height: 1.65; margin-bottom: 1rem; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.steps li {
+  display: flex; gap: .75rem; align-items: flex-start;
+  font-size: .88rem; color: var(--text); line-height: 1.5;
+}
+.step-num {
+  flex-shrink: 0; width: 22px; height: 22px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: .68rem; font-weight: 700; color: var(--teal);
+  font-family: 'JetBrains Mono', monospace; margin-top: .12rem;
+}
+
+/* ── TIMER ── */
+.timer-section {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1rem 1.25rem; margin-top: 1.1rem;
+}
+.timer-display {
+  font-size: 2.4rem; font-weight: 800;
+  font-family: 'JetBrains Mono', monospace; color: var(--teal);
+  line-height: 1;
+}
+.timer-label { font-size: .72rem; color: var(--text3); margin-top: .2rem; }
+.timer-btn {
+  background: var(--teal); color: var(--bg);
+  border: none; border-radius: var(--r);
+  padding: .65rem 1.4rem; font-family: 'Outfit', sans-serif;
+  font-size: .9rem; font-weight: 700; cursor: pointer;
+  transition: all .15s;
+}
+.timer-btn:hover { filter: brightness(1.1); }
+.timer-btn.running { background: var(--red); }
+
+/* ── REPS ── */
+.reps-section {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1rem 1.25rem; margin-top: 1.1rem;
+}
+.rep-display { display: flex; align-items: baseline; gap: .3rem; }
+.rep-done-n { font-size: 2.4rem; font-weight: 800; color: var(--teal); font-family: 'JetBrains Mono', monospace; }
+.rep-of { font-size: 1rem; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+.rep-label { font-size: .72rem; color: var(--text3); margin-top: .15rem; }
+.rep-controls { display: flex; flex-direction: column; gap: .4rem; }
+.rep-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border2);
+  color: var(--text); font-size: 1.3rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.rep-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ── NAV ── */
+.nav { display: flex; gap: .75rem; }
+.btn {
+  flex: 1; padding: .85rem; border-radius: var(--r);
+  font-family: 'Outfit', sans-serif; font-size: .95rem; font-weight: 600;
+  cursor: pointer; border: none; transition: all .18s;
+}
+.btn-next { background: var(--teal); color: var(--bg); }
+.btn-next:hover { filter: brightness(1.08); }
+.btn-back {
+  background: var(--surface2); border: 1px solid var(--border2); color: var(--text2);
+}
+.btn-back:hover { border-color: var(--text2); color: var(--text); }
+.btn-back:disabled { opacity: .3; cursor: not-allowed; }
+.btn-back:disabled:hover { border-color: var(--border2); color: var(--text2); }
+
+/* ── EXERCISE LIST ── */
+.exercise-list { margin-top: 1.25rem; }
+.ex-list-title {
+  font-size: .72rem; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: .6rem;
+}
+.ex-list-item {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .5rem .6rem; border-radius: 8px; cursor: pointer;
+  transition: background .15s; font-size: .85rem; color: var(--text2);
+}
+.ex-list-item:hover { background: var(--surface2); }
+.ex-list-item.current { background: var(--teal-dim); color: var(--teal); }
+.ex-list-item.done { color: var(--text3); text-decoration: line-through; }
+.list-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border2); flex-shrink: 0;
+}
+.ex-list-item.current .list-dot { background: var(--teal); }
+.ex-list-item.done .list-dot { background: var(--text3); }
+
+/* ── COMPLETE ── */
+.complete-wrap {
+  display: none; text-align: center; padding: 2rem 0;
+}
+.trophy { font-size: 3rem; margin-bottom: 1rem; }
+.complete-wrap h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: .5rem; }
+.complete-wrap p { color: var(--text2); margin-bottom: 1.5rem; font-size: .95rem; line-height: 1.6; }
+.complete-stats {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: .75rem; margin-bottom: 1.5rem;
+}
+.cstat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 1rem;
+}
+.cstat-n { font-size: 1.8rem; font-weight: 800; color: var(--teal); font-family: 'JetBrains Mono', monospace; }
+.cstat-l { font-size: .75rem; color: var(--text3); margin-top: .15rem; }
+.btn-restart {
+  background: var(--teal); color: var(--bg); border: none;
+  border-radius: var(--r); padding: .85rem 2rem;
+  font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+  cursor: pointer; margin-bottom: 1rem; transition: filter .15s;
+}
+.btn-restart:hover { filter: brightness(1.08); }
+.btn-other-days {
+  background: var(--surface2); border: 1px solid var(--border2); color: var(--text2);
+  border-radius: var(--r); padding: .75rem 1.5rem;
+  font-family: 'Outfit', sans-serif; font-size: .9rem; font-weight: 600;
+  cursor: pointer; display: block; width: 100%; transition: all .15s;
+}
+.btn-other-days:hover { border-color: var(--teal); color: var(--teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="site-header">
+    <div class="pill"><div class="pulse-dot"></div>Post-Surgery · Recovery Mode</div>
+    <h1>Stay strong,<br><span>keep going.</span></h1>
+    <p>5-day rotation. Upper body, core, and seated thigh strength — zero foot involvement.</p>
+  </div>
+
+  <div class="safety">
+    <div class="safety-icon">!</div>
+    <p>Keep your surgical foot elevated and completely still during every exercise. Stop immediately if you feel any pain or discomfort in your foot or ankle. Always check with your surgeon before starting any new exercise.</p>
+  </div>
+
+  <!-- DAY SELECTOR -->
+  <div class="day-selector-wrap">
+    <div class="day-selector-label">Choose today's workout</div>
+    <div class="day-selector" id="day-selector"></div>
+  </div>
+
+  <!-- WORKOUT VIEW -->
+  <div id="workout-view">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="prog-label">Exercise 1 of 8</span>
+        <span class="pct" id="prog-pct">12%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="bar-fill" style="width:12%"></div></div>
+    </div>
+
+    <div class="ex-card active-card" id="ex-card">
+      <div class="ex-top">
+        <div class="ex-meta" id="ex-meta">Exercise 1</div>
+        <div class="ex-name" id="ex-name">Loading...</div>
+        <div class="tags" id="ex-tags"></div>
+      </div>
+      <div class="ex-body">
+        <p class="ex-desc" id="ex-desc"></p>
+        <ul class="steps" id="ex-steps"></ul>
+
+        <div class="timer-section" id="timer-section" style="display:none">
+          <div class="timer-left">
+            <div class="timer-display" id="timer-display">0:60</div>
+            <div class="timer-label" id="timer-label">seconds remaining</div>
+          </div>
+          <button class="timer-btn" id="timer-btn" onclick="toggleTimer()">Start</button>
+        </div>
+
+        <div class="reps-section" id="reps-section" style="display:none">
+          <div class="reps-left">
+            <div class="rep-display">
+              <span class="rep-done-n" id="rep-done">0</span>
+              <span class="rep-of">/ <span id="rep-total">0</span></span>
+            </div>
+            <div class="rep-label">reps completed</div>
+          </div>
+          <div class="rep-controls">
+            <button class="rep-btn" onclick="addRep()">+</button>
+            <button class="rep-btn" onclick="removeRep()">−</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-back" id="btn-back" onclick="prevEx()" disabled>← Back</button>
+      <button class="btn btn-next" id="btn-next" onclick="nextEx()">Next →</button>
+    </div>
+
+    <div class="exercise-list" style="margin-top:1.5rem">
+      <div class="ex-list-title">Today's exercises</div>
+      <div id="ex-list-items"></div>
+    </div>
+  </div>
+
+  <!-- COMPLETE VIEW -->
+  <div class="complete-wrap" id="complete-view">
+    <div class="trophy">🏆</div>
+    <h2>Day <span id="complete-day">1</span> done.</h2>
+    <p>You showed up for yourself today, and that matters more than you know. Rest your foot, drink some water, and come back tomorrow.</p>
+    <div class="complete-stats">
+      <div class="cstat"><div class="cstat-n" id="c-exercises">8</div><div class="cstat-l">exercises done</div></div>
+      <div class="cstat"><div class="cstat-n" id="c-mins">~12</div><div class="cstat-l">minutes</div></div>
+      <div class="cstat"><div class="cstat-n">0</div><div class="cstat-l">foot movements</div></div>
+      <div class="cstat"><div class="cstat-n">100%</div><div class="cstat-l">healing-safe</div></div>
+    </div>
+    <button class="btn-restart" onclick="restart()">Do this day again</button>
+    <button class="btn-other-days" onclick="goToDaySelector()">← Choose a different day</button>
+  </div>
+
+</div>
+<script>
+
+// ═══════════════════════════════════════════
+//  SHARED EXERCISES (used across days)
+// ═══════════════════════════════════════════
+
+const WARMUP = {
+  name: "Diaphragmatic breathing",
+  tags: [{l:"Warm-up",c:"tag-safe"},{l:"60 seconds",c:"tag-time"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Activates your core and settles your nervous system before anything else. Breath control is a real athletic skill — top soccer players use this. It also helps with pain management post-surgery.",
+  steps: [
+    "Lie on your back or sit comfortably with your foot elevated on a pillow",
+    "Place one hand on your chest and one on your belly",
+    "Inhale slowly through your nose for 4 counts — let your belly rise, not your chest",
+    "Hold for 2 counts, then exhale slowly through your mouth for 6 counts",
+    "Repeat for the full 60 seconds. Let your shoulders drop and soften."
+  ],
+  type:"timer", seconds:60, dur:"60s"
+};
+
+const COOLDOWN = {
+  name: "Cool-down and breathwork",
+  tags: [{l:"Cool-down",c:"tag-time"},{l:"90 seconds",c:"tag-time"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Ending with calm is just as important as the work itself. This brings your heart rate down and shifts your body into recovery mode.",
+  steps: [
+    "Lie on your back with your surgical foot elevated on a pillow",
+    "Take 5 slow belly breaths — inhale 4 counts, exhale 6 counts",
+    "Interlace your fingers and stretch both arms overhead — hold 20 seconds",
+    "Roll your head slowly left and right — a gentle neck stretch",
+    "Take 3 more slow breaths. Feel your body settle. You earned this."
+  ],
+  type:"timer", seconds:90, dur:"90s"
+};
+
+// ── THIGH / SEATED LEG EXERCISES ────────────────────────
+const QUAD_SQUEEZE = {
+  name: "Seated quad squeeze (isometric hold)",
+  tags: [{l:"Thigh strength",c:"tag-thigh"},{l:"Seated",c:"tag-safe"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "This is one of the most important exercises for maintaining quad strength while the foot is non-weight-bearing. Soccer players use this during knee recovery — same idea applies here. You don't need to move at all to build serious strength.",
+  steps: [
+    "Sit upright in a chair with both legs out in front, heels resting on the floor or on a footrest",
+    "Tighten the muscle on the top of your healthy thigh — flex it as hard as you can",
+    "Hold for 10 full seconds. Count them out loud if it helps.",
+    "Release fully for 5 seconds — let the muscle completely relax",
+    "Repeat 12–15 times on the healthy leg, then do gentle holds on the surgical leg if cleared by your surgeon"
+  ],
+  type:"reps", sets:15, dur:"3 min"
+};
+
+const INNER_THIGH_SQUEEZE = {
+  name: "Seated inner thigh squeeze",
+  tags: [{l:"Thigh strength",c:"tag-thigh"},{l:"Seated",c:"tag-safe"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Your inner thigh (adductor) muscles are crucial for soccer — dribbling, defending, changing direction. This exercise keeps them active and strong while you're off your foot.",
+  steps: [
+    "Sit upright in a chair with your foot elevated as needed",
+    "Place a firm pillow, rolled yoga mat, or small ball between your knees",
+    "Slowly squeeze your knees together — compress the pillow as hard as you can",
+    "Hold the squeeze for 5 full seconds",
+    "Release slowly. Repeat 15–20 times. Feel the burn on the inside of both thighs."
+  ],
+  type:"reps", sets:20, dur:"2 min"
+};
+
+const STRAIGHT_LEG_RAISE = {
+  name: "Straight-leg raise (healthy leg)",
+  tags: [{l:"Thigh strength",c:"tag-thigh"},{l:"Hip flexor",c:"tag-thigh"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "The straight-leg raise targets your quads and hip flexors — both essential for kicking and running. This is a staple exercise in soccer-specific rehabilitation programs worldwide.",
+  steps: [
+    "Lie flat on your back or sit up in a chair with back support — surgical foot stays still and elevated",
+    "Tighten the quad on your healthy leg — hold it flexed the entire time",
+    "With the knee straight, slowly raise your healthy leg to about 45 degrees (chair height if seated)",
+    "Hold at the top for 2 seconds — feel the front of your thigh working",
+    "Slowly lower back down. Slow is everything here — don't let gravity do the work."
+  ],
+  type:"reps", sets:15, dur:"2 min"
+};
+
+const SEATED_MARCH = {
+  name: "Seated marching (healthy leg)",
+  tags: [{l:"Thigh strength",c:"tag-thigh"},{l:"Hip flexor",c:"tag-thigh"},{l:"Seated",c:"tag-safe"}],
+  desc: "Keeps your hip flexors, quads, and general lower body coordination active. Soccer involves a lot of hip lift — this maintains that muscle memory while you're sitting still.",
+  steps: [
+    "Sit tall in a sturdy chair with your surgical foot resting gently to the side, not bearing weight",
+    "Lift your healthy knee up toward your chest — like a slow march",
+    "Hold at the top for 1 second — feel your hip flexor engage",
+    "Lower slowly back to the starting position",
+    "Keep your core braced and your back straight the entire time. Don't lean back as you lift."
+  ],
+  type:"reps", sets:20, dur:"2 min"
+};
+
+const OUTER_THIGH_RAISE = {
+  name: "Seated outer thigh raise (abduction)",
+  tags: [{l:"Thigh strength",c:"tag-thigh"},{l:"Hip stability",c:"tag-thigh"},{l:"Seated",c:"tag-safe"}],
+  desc: "Your outer hip and glute medius are major stabilizers in soccer — they control your balance every time you're on one foot. This seated version keeps them active without any foot loading.",
+  steps: [
+    "Sit upright with your healthy leg free and your surgical foot supported",
+    "Place your hand lightly on the outer thigh of your healthy leg for feedback",
+    "Slowly raise your healthy knee out to the side — like opening a door",
+    "Hold at the top for 2 seconds — feel the outer hip and thigh working",
+    "Lower slowly back to the start. Do not let momentum swing your leg out."
+  ],
+  type:"reps", sets:12, dur:"2 min"
+};
+
+const TERMINAL_KNEE_EXT = {
+  name: "Terminal knee extension (TKE) — healthy leg",
+  tags: [{l:"Thigh strength",c:"tag-thigh"},{l:"Knee control",c:"tag-thigh"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "TKEs are used by physical therapists to build the last 15 degrees of quad strength — the range you need most for kicking, jumping, and stopping. If you have a resistance band, loop it behind your healthy knee.",
+  steps: [
+    "Stand on your healthy leg at a wall (or seated, with leg extended), band looped behind the knee if you have one",
+    "Start with your healthy knee slightly bent — not locked",
+    "Slowly straighten the knee to fully locked — squeeze the quad hard at the end",
+    "Hold for 2 seconds at full extension",
+    "Slowly release back to the slightly bent position. Do not let the knee hyperextend."
+  ],
+  type:"reps", sets:15, dur:"2 min"
+};
+
+const GLUTE_BRIDGE = {
+  name: "Single-leg glute bridge (healthy leg)",
+  tags: [{l:"Glutes",c:"tag-thigh"},{l:"Core",c:"tag-core"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Glute bridges are a staple in soccer recovery — they build the posterior chain strength (glutes, hamstrings, core) that protects your knees and lower back when you return to play.",
+  steps: [
+    "Lie on your back with your healthy knee bent, foot flat on the floor — surgical leg extended and elevated on a pillow",
+    "Press your lower back gently into the floor — core braced",
+    "Drive through your healthy heel and squeeze your glutes to lift your hips",
+    "Hold at the top for 3 seconds — your body forms a straight line from shoulder to healthy knee",
+    "Lower slowly. Do not drop — control every inch of the descent."
+  ],
+  type:"reps", sets:15, dur:"3 min"
+};
+
+// ── UPPER BODY EXERCISES ─────────────────────────────────
+const WALL_PUSHUP = {
+  name: "Wall push-ups or modified push-ups",
+  tags: [{l:"Strength",c:"tag-strength"},{l:"Chest + shoulders",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Upper body strength while your foot heals. Start with wall push-ups if you're early post-surgery. As you build strength, move to kneeling push-ups — keep the surgical foot raised the whole time.",
+  steps: [
+    "Wall version: stand arm's-length from wall, hands at chest height, shoulder-width apart",
+    "Kneeling version: on hands and knees, surgical foot kept raised off the floor",
+    "Lower toward the wall or floor on a slow count of 3 — chest nearly touches",
+    "Push back up on a count of 2 — lock out your elbows at the top",
+    "Keep your core tight the whole time. Don't let your lower back arch."
+  ],
+  type:"reps", sets:15, dur:"3 min"
+};
+
+const BAND_ROWS = {
+  name: "Seated resistance band rows",
+  tags: [{l:"Strength",c:"tag-strength"},{l:"Back + biceps",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Your back is as important as your chest for athletic posture. Loop a resistance band around a door handle, bed post, or sturdy table leg. A rolled-up towel works in a pinch.",
+  steps: [
+    "Sit upright with foot elevated, band anchored in front of you at arm height",
+    "Hold both ends with arms extended, palms facing each other",
+    "Pull both hands back toward your ribs — squeeze your shoulder blades together at the end",
+    "Slowly let your arms return to start — don't let the band yank you forward",
+    "Control the whole movement. The return is just as important as the pull."
+  ],
+  type:"reps", sets:15, dur:"2 min"
+};
+
+const TRICEP_EXT = {
+  name: "Overhead tricep extension",
+  tags: [{l:"Strength",c:"tag-strength"},{l:"Arms",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Triceps are your largest arm muscle — often neglected, always useful. Use a water bottle, any light weight, or a resistance band looped overhead.",
+  steps: [
+    "Sit upright, hold your weight with both hands overhead — arms fully extended",
+    "Keeping your upper arms close to your head and still, slowly bend your elbows",
+    "Lower the weight behind your head until your forearms are parallel to the floor",
+    "Extend back to the top — squeeze hard at the top of each rep",
+    "Only your forearms move. Upper arms stay pointing at the ceiling."
+  ],
+  type:"reps", sets:12, dur:"2 min"
+};
+
+const SHOULDER_PRESS = {
+  name: "Seated shoulder press",
+  tags: [{l:"Strength",c:"tag-strength"},{l:"Shoulders",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Shoulder strength powers your throw-ins, shielding, and aerial challenges. Use a water bottle, light dumbbell, or resistance band.",
+  steps: [
+    "Sit upright with foot elevated, hold weights at shoulder height, palms facing forward",
+    "Press both arms straight up overhead — fully extend without locking hard",
+    "Slowly lower back to shoulder height — resist the weight on the way down",
+    "Keep your core braced — don't arch your lower back as you press",
+    "Breathe out as you press up, breathe in as you lower."
+  ],
+  type:"reps", sets:12, dur:"2 min"
+};
+
+const BICEP_CURLS = {
+  name: "Seated bicep curls",
+  tags: [{l:"Strength",c:"tag-strength"},{l:"Arms",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Biceps matter for shielding the ball, heading duels, and general upper body strength. Use anything with weight — water bottles, soup cans, a resistance band.",
+  steps: [
+    "Sit upright with foot elevated, arms at sides, palms facing forward",
+    "Keeping your elbows pinned to your sides, curl both hands up toward your shoulders",
+    "Squeeze at the top for 1 second — feel the peak contraction",
+    "Lower slowly on a count of 3 — this is where the real strength work happens",
+    "Don't swing your body. Only your forearms move."
+  ],
+  type:"reps", sets:15, dur:"2 min"
+};
+
+const SHOULDER_CIRCLES = {
+  name: "Shoulder mobility circles",
+  tags: [{l:"Mobility",c:"tag-default"},{l:"2 min",c:"tag-time"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Fights the hunching and stiffness that comes from sitting still. Good shoulder mobility keeps your passing and heading mechanics sharp when you're back on the field.",
+  steps: [
+    "Sit upright with your foot elevated and supported",
+    "Lift both shoulders slowly up toward your ears",
+    "Roll them backward and down in a wide, deliberate circle — make it big",
+    "Do 10 slow circles backward, then reverse and do 10 forward",
+    "Focus on moving through the full range — this isn't a race"
+  ],
+  type:"reps", sets:20, dur:"2 min"
+};
+
+const DEAD_BUG = {
+  name: "Dead bug (core)",
+  tags: [{l:"Core",c:"tag-core"},{l:"No leg loading",c:"tag-safe"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "One of the most effective core exercises that exists — completely safe post-surgery because it involves zero lower body loading. Physical therapists use this with elite athletes.",
+  steps: [
+    "Lie on your back with both arms pointing straight up toward the ceiling",
+    "Bend your healthy leg to 90 degrees at the hip and knee — hold it there. Surgical foot stays flat and still.",
+    "Press your lower back firmly into the floor — this is your core brace throughout",
+    "Slowly lower one arm behind your head toward the floor — keep everything else completely still",
+    "Bring it back up. Switch arms. Never let your lower back lift off the floor. Keep breathing."
+  ],
+  type:"reps", sets:16, dur:"3 min"
+};
+
+const TORSO_ROTATION = {
+  name: "Seated torso rotations",
+  tags: [{l:"Core",c:"tag-core"},{l:"Rotation",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Rotational core strength is huge in soccer — you use it to receive passes, shield the ball, and strike. Slow, controlled rotation is far more effective than speed.",
+  steps: [
+    "Sit upright on the edge of a chair or bed with your foot elevated",
+    "Cross your arms over your chest or hold a water bottle out in front",
+    "Slowly rotate your upper body to the right — hold for 2 full seconds",
+    "Rotate back through center and all the way to the left — hold 2 seconds",
+    "Keep your hips completely still and facing forward. Only your ribcage rotates."
+  ],
+  type:"reps", sets:20, dur:"2 min"
+};
+
+const CORE_CRUNCH = {
+  name: "Seated core crunch",
+  tags: [{l:"Core",c:"tag-core"},{l:"Abs",c:"tag-default"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "Keeps your abdominal strength up without any lower body loading. A strong core protects your lower back and improves your balance on the field.",
+  steps: [
+    "Sit tall at the edge of a sturdy chair, foot elevated or resting gently to the side",
+    "Cross arms over your chest or place fingertips lightly behind your ears",
+    "Exhale and lean your upper body slightly backward — feel your abs engage to hold you",
+    "Hold for 2–3 seconds — keep breathing",
+    "Return to upright. Don't use your arms to pull yourself back up."
+  ],
+  type:"reps", sets:15, dur:"2 min"
+};
+
+const PLANK = {
+  name: "Forearm plank (modified)",
+  tags: [{l:"Core",c:"tag-core"},{l:"30 seconds",c:"tag-time"},{l:"Foot-safe",c:"tag-safe"}],
+  desc: "The plank is one of the most complete core exercises — it works your abs, obliques, back, and shoulders all at once. We're doing a modified version that keeps the surgical foot off the ground.",
+  steps: [
+    "Get on your forearms and knees — surgical foot stays raised, resting on your shin or ankle",
+    "Elbows directly under your shoulders, forearms on the floor",
+    "Lift your knees and hold yourself up — or stay on knees if that's safer right now",
+    "Keep your body in one straight line — don't let your hips sag or pike up",
+    "Breathe steadily. Squeeze your core, glutes, and quads together. Hold for 30 seconds."
+  ],
+  type:"timer", seconds:30, dur:"30s"
+};
+
+// ═══════════════════════════════════════════
+//  5-DAY WORKOUT PLAN
+// ═══════════════════════════════════════════
+
+const DAYS = [
+  {
+    label: "Day 1",
+    focus: "Upper push + thighs",
+    emoji: "💪",
+    exercises: [
+      WARMUP,
+      SHOULDER_CIRCLES,
+      WALL_PUSHUP,
+      QUAD_SQUEEZE,
+      SHOULDER_PRESS,
+      INNER_THIGH_SQUEEZE,
+      DEAD_BUG,
+      COOLDOWN
+    ]
+  },
+  {
+    label: "Day 2",
+    focus: "Pull + straight-leg",
+    emoji: "🏋️",
+    exercises: [
+      WARMUP,
+      BAND_ROWS,
+      STRAIGHT_LEG_RAISE,
+      BICEP_CURLS,
+      SEATED_MARCH,
+      TORSO_ROTATION,
+      GLUTE_BRIDGE,
+      COOLDOWN
+    ]
+  },
+  {
+    label: "Day 3",
+    focus: "Core + inner thigh",
+    emoji: "🔥",
+    exercises: [
+      WARMUP,
+      DEAD_BUG,
+      INNER_THIGH_SQUEEZE,
+      PLANK,
+      OUTER_THIGH_RAISE,
+      CORE_CRUNCH,
+      QUAD_SQUEEZE,
+      TORSO_ROTATION,
+      COOLDOWN
+    ]
+  },
+  {
+    label: "Day 4",
+    focus: "Arms + hip control",
+    emoji: "⚡",
+    exercises: [
+      WARMUP,
+      SHOULDER_CIRCLES,
+      TRICEP_EXT,
+      TERMINAL_KNEE_EXT,
+      BICEP_CURLS,
+      OUTER_THIGH_RAISE,
+      SEATED_MARCH,
+      DEAD_BUG,
+      COOLDOWN
+    ]
+  },
+  {
+    label: "Day 5",
+    focus: "Full circuit",
+    emoji: "🏆",
+    exercises: [
+      WARMUP,
+      WALL_PUSHUP,
+      QUAD_SQUEEZE,
+      BAND_ROWS,
+      GLUTE_BRIDGE,
+      SHOULDER_PRESS,
+      INNER_THIGH_SQUEEZE,
+      PLANK,
+      TORSO_ROTATION,
+      COOLDOWN
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let currentDay = 0;
+let currentEx  = 0;
+let timerInterval = null;
+let timerRunning  = false;
+let timerRemaining = 0;
+let repsDone = 0;
+let completedDays = JSON.parse(localStorage.getItem('recovery_completed') || '[]');
+
+function getExercises() { return DAYS[currentDay].exercises; }
+
+// ═══════════════════════════════════════════
+//  DAY SELECTOR
+// ═══════════════════════════════════════════
+function buildDaySelector() {
+  const container = document.getElementById('day-selector');
+  container.innerHTML = DAYS.map((d, i) => {
+    const done = completedDays.includes(i);
+    return `<button class="day-btn ${i===currentDay?'active':''} ${done?'completed':''}" onclick="selectDay(${i})">
+      <span class="day-num">${d.emoji}</span>
+      <span class="day-label">${d.label}</span>
+      <span class="day-focus">${d.focus}</span>
+      ${done ? '<span class="day-check">✓</span>' : ''}
+    </button>`;
+  }).join('');
+}
+
+function selectDay(idx) {
+  currentDay = idx;
+  currentEx  = 0;
+  stopTimer();
+  repsDone = 0;
+  buildDaySelector();
+  document.getElementById('workout-view').style.display = 'block';
+  document.getElementById('complete-view').style.display = 'none';
+  render();
+  buildList();
+}
+
+function goToDaySelector() {
+  document.getElementById('complete-view').style.display = 'none';
+  document.getElementById('workout-view').style.display = 'none';
+  buildDaySelector();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════
+function render() {
+  const exercises = getExercises();
+  const ex = exercises[currentEx];
+  const total = exercises.length;
+  const pct = Math.round(((currentEx + 1) / total) * 100);
+
+  document.getElementById('ex-meta').textContent = `${DAYS[currentDay].label} · Exercise ${currentEx + 1} of ${total}`;
+  document.getElementById('prog-label').textContent = `Exercise ${currentEx + 1} of ${total}`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('bar-fill').style.width = pct + '%';
+  document.getElementById('ex-name').textContent = ex.name;
+  document.getElementById('ex-desc').textContent = ex.desc;
+
+  const tagsEl = document.getElementById('ex-tags');
+  tagsEl.innerHTML = ex.tags.map(t => `<span class="tag ${t.c}">${t.l}</span>`).join('');
+
+  const stepsEl = document.getElementById('ex-steps');
+  stepsEl.innerHTML = ex.steps.map((s, i) =>
+    `<li><span class="step-num">${i+1}</span><span>${s}</span></li>`
+  ).join('');
+
+  const timerSec = document.getElementById('timer-section');
+  const repsSec  = document.getElementById('reps-section');
+  stopTimer();
+  repsDone = 0;
+
+  if (ex.type === 'timer') {
+    timerSec.style.display = 'flex';
+    repsSec.style.display  = 'none';
+    timerRemaining = ex.seconds;
+    updateTimerDisplay();
+    document.getElementById('timer-btn').textContent = 'Start';
+    document.getElementById('timer-btn').className = 'timer-btn';
+  } else {
+    timerSec.style.display = 'none';
+    repsSec.style.display  = 'flex';
+    document.getElementById('rep-total').textContent = ex.sets;
+    document.getElementById('rep-done').textContent  = '0';
+  }
+
+  document.getElementById('btn-back').disabled = currentEx === 0;
+  document.getElementById('btn-next').textContent = currentEx === total - 1 ? 'Finish ✓' : 'Next →';
+
+  buildList();
+}
+
+// ═══════════════════════════════════════════
+//  TIMER
+// ═══════════════════════════════════════════
+function updateTimerDisplay() {
+  const m = Math.floor(timerRemaining / 60);
+  const s = timerRemaining % 60;
+  document.getElementById('timer-display').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timer-btn').textContent = 'Resume';
+    document.getElementById('timer-btn').className = 'timer-btn';
+  } else {
+    timerRunning = true;
+    document.getElementById('timer-btn').textContent = 'Pause';
+    document.getElementById('timer-btn').className = 'timer-btn running';
+    timerInterval = setInterval(() => {
+      timerRemaining--;
+      updateTimerDisplay();
+      if (timerRemaining <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-btn').textContent = '✓ Done';
+        document.getElementById('timer-btn').className = 'timer-btn';
+      }
+    }, 1000);
+  }
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+}
+
+// ═══════════════════════════════════════════
+//  REPS
+// ═══════════════════════════════════════════
+function addRep() {
+  const ex = getExercises()[currentEx];
+  if (repsDone < ex.sets) {
+    repsDone++;
+    document.getElementById('rep-done').textContent = repsDone;
+  }
+}
+function removeRep() {
+  if (repsDone > 0) {
+    repsDone--;
+    document.getElementById('rep-done').textContent = repsDone;
+  }
+}
+
+// ═══════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════
+function nextEx() {
+  const exercises = getExercises();
+  stopTimer();
+  if (currentEx < exercises.length - 1) {
+    currentEx++;
+    render();
+    buildList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showComplete();
+  }
+}
+
+function prevEx() {
+  stopTimer();
+  if (currentEx > 0) {
+    currentEx--;
+    render();
+    buildList();
+  }
+}
+
+function jumpTo(i) {
+  stopTimer();
+  currentEx = i;
+  render();
+  buildList();
+}
+
+function restart() {
+  currentEx = 0;
+  stopTimer();
+  repsDone = 0;
+  document.getElementById('complete-view').style.display = 'none';
+  document.getElementById('workout-view').style.display = 'block';
+  render();
+  buildList();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+//  COMPLETE
+// ═══════════════════════════════════════════
+function showComplete() {
+  if (!completedDays.includes(currentDay)) {
+    completedDays.push(currentDay);
+    localStorage.setItem('recovery_completed', JSON.stringify(completedDays));
+  }
+  document.getElementById('workout-view').style.display  = 'none';
+  document.getElementById('complete-view').style.display = 'block';
+  document.getElementById('complete-day').textContent = currentDay + 1;
+  document.getElementById('c-exercises').textContent = getExercises().length;
+  const mins = Math.round(getExercises().reduce((sum, ex) => {
+    if (ex.type === 'timer') return sum + ex.seconds / 60;
+    return sum + (ex.dur ? parseFloat(ex.dur) : 2);
+  }, 0));
+  document.getElementById('c-mins').textContent = '~' + mins;
+  buildDaySelector();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+//  EXERCISE LIST
+// ═══════════════════════════════════════════
+function buildList() {
+  const exercises = getExercises();
+  const container = document.getElementById('ex-list-items');
+  container.innerHTML = exercises.map((ex, i) =>
+    `<div class="ex-list-item ${i===currentEx?'current':''} ${i<currentEx?'done':''}" onclick="jumpTo(${i})">
+      <div class="list-dot"></div>
+      <span>${ex.name}</span>
+    </div>`
+  ).join('');
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+buildDaySelector();
+render();
+buildList();
+</script>
+</body>
+</html>
